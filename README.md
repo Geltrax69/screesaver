@@ -8,6 +8,16 @@ press any key) to unlock.
 > Note: macOS doesn't allow replacing the real lock screen, so this is a
 > fullscreen simulation — convincing enough to demo, record, or project.
 
+![Demo: the four entrance animations cycling](docs/demo.gif)
+
+*All four animations cycling (GIF at 2× speed).*
+**Live demo:** https://geltrax69.github.io/screesaver/
+*(If that redirects to lalitsingh.me and 404s, the account's custom-domain
+routing is being fixed — clone the repo and run it locally meanwhile, see
+[Try it](#try-it).)*
+
+![Lockscreen fully staged: clock, date, character, animation bar](docs/screenshot.jpg)
+
 ## The sequence
 
 1. **Background** fades in alone (1400ms ease-out, slow 1.08→1 settle) —
@@ -31,6 +41,17 @@ press any key) to unlock.
 
 Switch with the pill bar at the bottom, or keys `1–4`. `R` replays,
 `Esc` re-locks from the desktop.
+
+## Controls
+
+| Input | Action |
+|---|---|
+| `1` `2` `3` `4` | Play Drift In / Rise / Materialize / Arc |
+| `R` | Replay the current animation |
+| Click, or any other key | Unlock to the mock desktop |
+| `Esc` (on desktop) | Re-lock and replay |
+| Mouse move | Parallax between background and character |
+| Pill bar (bottom) | Switch animation / replay with the mouse |
 
 ## Motion principles
 
@@ -56,16 +77,30 @@ screesaver/
 ├── index.html          # stage, clock, variant bar, mock desktop
 ├── css/style.css       # all keyframes, easings, layers
 ├── js/app.js           # sequencing, clock, parallax, unlock/lock
-└── assets/
-    ├── background.png  # the classroom backdrop
-    └── person.png      # the character (alpha cutout)
+├── assets/
+│   ├── background.png  # the classroom backdrop
+│   └── person.png      # the character (alpha cutout)
+└── docs/
+    ├── demo.gif        # all four animations cycling (2× speed)
+    └── screenshot.jpg  # fully staged lockscreen
 ```
 
 ## Try it
 
+**Live:** https://geltrax69.github.io/screesaver/ — then fullscreen the
+browser (⌃⌘F on Mac). See the domain note at the top if it redirects.
+
+**Locally** — zero dependencies, no build step:
+
 ```bash
-# easiest: double-click index.html, then fullscreen the browser (⌃⌘F on Mac)
+git clone https://github.com/Geltrax69/screesaver.git
+cd screesaver
+# easiest: double-click index.html, then fullscreen the browser
 # or serve it:
 python3 -m http.server 8000
 # → http://localhost:8000
 ```
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
